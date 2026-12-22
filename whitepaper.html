@@ -520,48 +520,7 @@ video{object-fit:cover}
 @media(min-width:861px){.toptabs a{flex:0 0 auto;padding:10px 22px;font-size:15px}}
 </style>
 
-<style>
-/* BIG READ + PAGER */
-body{font-size:19px;line-height:1.65}
-.card .body p,.section-head p{font-size:19px;line-height:1.7}
-.pager{display:none}
-.pager.on{display:block}
-.pager-nav{display:flex;gap:12px;align-items:center;justify-content:space-between;max-width:920px;margin:22px auto 0;padding:0 4px}
-.pager-nav button{flex:1;min-height:60px;border-radius:999px;border:2px solid rgba(0,255,0,.6);background:rgba(0,255,0,.08);color:#fff;font-size:19px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pager-nav button.next{background:#00ff00;color:#04150a}
-.pager-nav button:disabled{opacity:.3}
-.pager-dots{text-align:center;margin-top:14px;font-size:16px;font-weight:800;letter-spacing:.35em;color:#8fa3c8}
-.pager-dots b{color:#00ff00}
-.pager-letter{font-size:15px;font-weight:800;letter-spacing:.2em;color:#00ff00}
-</style>
-<script>
-document.addEventListener('DOMContentLoaded',function(){
-  var secs=[].slice.call(document.querySelectorAll('main > section'));
-  if(secs.length<2)return;
-  var letters='ABCDEFGH';
-  secs.forEach(function(sec,i){
-    sec.classList.add('pager'); if(i===0)sec.classList.add('on');
-    var eb=sec.querySelector('.eyebrow');
-    if(eb)eb.innerHTML='<span class="pager-letter">'+letters[i]+' · </span>'+eb.innerHTML;
-  });
-  var nav=document.createElement('div');nav.className='pager-nav';
-  nav.innerHTML='<button class="back">← Back</button><button class="next">Next →</button>';
-  var dots=document.createElement('div');dots.className='pager-dots';
-  secs[secs.length-1].after(nav);nav.after(dots);
-  var cur=0;
-  function show(i){
-    cur=Math.max(0,Math.min(secs.length-1,i));
-    secs.forEach(function(s,j){s.classList.toggle('on',j===cur)});
-    nav.querySelector('.back').disabled=cur===0;
-    nav.querySelector('.next').textContent=cur===secs.length-1?'Done ✓':'Next →';
-    dots.innerHTML=letters.slice(0,secs.length).split('').map(function(L,j){return j===cur?'<b>'+L+'</b>':L}).join(' ');
-    window.scrollTo({top:document.querySelector('.hero').offsetHeight-120,behavior:'smooth'});
-  }
-  nav.querySelector('.back').onclick=function(){show(cur-1)};
-  nav.querySelector('.next').onclick=function(){if(cur<secs.length-1)show(cur+1)};
-  show(0);window.scrollTo(0,0);
-});
-</script>
+<style>/* BIG READ */body{font-size:19px;line-height:1.65}.card .body p,.section-head p{font-size:19px;line-height:1.7}</style>
 </head>
 <body>
 
