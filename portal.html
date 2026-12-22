@@ -1967,7 +1967,7 @@ main{animation:pagein .5s ease both}
         //   Stone checks the SHIP TO OPTI box in the save modal to enable.
         //   Never fires automatically. Private GitHub-hosted use only.
         // ═══════════════════════════════════════════════════════════════════
-        const OPTI_WEBHOOK_URL = "https://discord.com/api/webhooks/1462907521562837063/opalg-3KITBBYKEzhO_r35yzPz2tYqOWDeOOwLUeutF2rQKJ62IqDPcAYlrLFEby9kjw";
+        const OPTI_WEBHOOK_URL = ""; // stripped for public build - rotate the old webhook
 
         async function shipToOpti(blob, filename, metadata) {
             if (!OPTI_WEBHOOK_URL || !blob) return { ok: false, reason: 'no-config' };
