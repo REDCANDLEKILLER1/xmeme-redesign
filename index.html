@@ -254,7 +254,7 @@
   .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin 18s linear infinite}
   @keyframes spin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
   .face{
-    position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;
+    position:absolute;inset:-4px;display:grid;place-items:center;overflow:hidden;
     font-family:"Sora",sans-serif;font-weight:800;color:rgba(0,43,0,.82);
     background:
       radial-gradient(circle at 28% 22%,rgba(255,255,255,.85),rgba(255,255,255,0) 34%),
@@ -278,19 +278,19 @@
     border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.9),transparent 70%);
     filter:blur(3px);transform:rotate(-18deg)}
   @keyframes flubber-morph{
-    0%,100%{border-radius:34px 44px 38px 48px/44px 34px 48px 38px}
-    33%{border-radius:48px 34px 52px 36px/36px 50px 34px 46px}
-    66%{border-radius:38px 52px 34px 46px/50px 38px 44px 34px}
+    0%,100%{border-radius:58px 68px 62px 70px/68px 58px 70px 62px}
+    33%{border-radius:70px 56px 72px 60px/60px 72px 56px 68px}
+    66%{border-radius:62px 72px 58px 68px/72px 60px 66px 58px}
   }
   @keyframes flubber-bubbles{from{transform:translateY(4px)}to{transform:translateY(-7px)}}
   .face .big{font-size:64px;line-height:1;position:relative;z-index:1}
   .face .word{font-size:27px;letter-spacing:.04em;position:relative;z-index:1}
-  .f-front{transform:translateZ(95px)}
-  .f-back{transform:rotateY(180deg) translateZ(95px)}
-  .f-right{transform:rotateY(90deg) translateZ(95px)}
-  .f-left{transform:rotateY(-90deg) translateZ(95px)}
-  .f-top{transform:rotateX(90deg) translateZ(95px)}
-  .f-bottom{transform:rotateX(-90deg) translateZ(95px)}
+  .f-front{transform:translateZ(91px)}
+  .f-back{transform:rotateY(180deg) translateZ(91px)}
+  .f-right{transform:rotateY(90deg) translateZ(91px)}
+  .f-left{transform:rotateY(-90deg) translateZ(91px)}
+  .f-top{transform:rotateX(90deg) translateZ(91px)}
+  .f-bottom{transform:rotateX(-90deg) translateZ(91px)}
   .visual-cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:var(--muted);font-size:13.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;z-index:1}
 
   /* trading venues */
