@@ -602,7 +602,7 @@ document.addEventListener('DOMContentLoaded',function(){
 <p>One little window. Your XRP, your XMEME, one amount, one button. Nothing else.</p></div>
 <div class="card" style="max-width:560px;margin:0 auto"><div class="body" style="text-align:center">
 <div id="wDisconnected">
-<button class="btn btn-green" id="connectBtn" style="width:100%;min-height:60px;font-size:19px">Connect Wallet</button>
+<button class="btn btn-green" id="connectBtn" style="width:100%;min-height:60px;font-size:19px">Connect Xaman</button>
 <p style="margin-top:14px;font-size:15px;color:#8fa3c8">or paste your XRPL address to look:</p>
 <input id="addrInput" placeholder="r..." style="width:100%;min-height:52px;border-radius:14px;border:1.5px solid rgba(0,255,0,.5);background:#050a18;color:#fff;padding:12px 16px;font-size:16px;margin-top:8px" />
 <button class="btn btn-outline" id="lookBtn" style="width:100%;margin-top:10px;min-height:52px">Show my balance</button>
@@ -695,9 +695,9 @@ async function xamanPayload(txjson,title){
 document.getElementById('connectBtn').onclick=async function(){
  var btn=this;btn.disabled=true;btn.textContent='Opening Xaman...';
  var resp=await xamanPayload({TransactionType:'SignIn'},'Connect your wallet');
- btn.disabled=false;btn.textContent='Connect Wallet';
+ btn.disabled=false;btn.textContent='Connect Xaman';
  if(resp&&resp.account){connectedAddr=resp.account;load(resp.account);}
- else document.getElementById('wStatus').textContent='Connect cancelled or timed out. Tap Connect Wallet to try again.';
+ else document.getElementById('wStatus').textContent='Connect cancelled or timed out. Tap Connect Xaman to try again.';
 };
 document.getElementById('buyAmt').oninput=est;
 document.querySelectorAll('.pct').forEach(function(b){b.onclick=function(){
