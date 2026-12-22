@@ -677,7 +677,9 @@ async function xamanPayload(txjson,title){
   document.getElementById('xmTitle').textContent=title;
   var qr=document.getElementById('xmQr');
   if(d.refs&&d.refs.qr_png){qr.src=d.refs.qr_png;qr.style.display='block';}
-  document.getElementById('xmLink').href=(d.next&&d.next.always)||'#';
+  var deep=(d.next&&d.next.always)||'#';
+  var link=document.getElementById('xmLink');link.href=deep;link.removeAttribute('target');
+  if(/Android|iPhone|iPad/i.test(navigator.userAgent)){setTimeout(function(){window.location.href=deep;},350);}
   document.getElementById('xmStatus').textContent='Tap Open in Xaman, or scan the code. Waiting...';
   return await new Promise(function(resolve){
    var tries=0;
