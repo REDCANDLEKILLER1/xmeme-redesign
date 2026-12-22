@@ -91,6 +91,7 @@
     will-change:opacity,transform;
   }
   .morph-bg img.active,.morph-bg video.active{opacity:1}
+  .morph-bg video{opacity:1}
   .morph-bg video{transform:none}
   .morph-bg video.active{transform:none}
   .hero-shade{
@@ -405,16 +406,8 @@
 
   <!-- HERO — morphing mark background -->
   <div class="hero" id="hero">
-    <div class="morph-bg" id="morphBg" aria-hidden="true">
-      <img src="assets/frame-01.jpg"   alt="" data-form="The Cube" />
-      <img src="assets/frame-02.jpg"  alt="" data-form="The Ride" />
-      <img src="assets/frame-03.jpg"  alt="" data-form="The Whale" />
-      <img src="assets/frame-04.jpg"  alt="" data-form="The Balloon" />
-      <img src="assets/frame-05.jpg"  alt="" data-form="The UFO" />
-      <img src="assets/frame-06.jpg" alt="" data-form="The Stage" />
-      <img src="assets/frame-07.jpg"  alt="" data-form="The Moonshot" />
-      <img src="assets/frame-08.jpg" alt="" data-form="The City" />
-      <img src="assets/frame-09.jpg" alt="" data-form="The Movie" />
+    <div class="morph-bg" aria-hidden="true">
+      <video src="assets/every-form.mp4" poster="assets/every-form-poster.jpg" autoplay muted loop playsinline></video>
     </div>
     <div class="hero-shade" aria-hidden="true"></div>
 
@@ -436,15 +429,8 @@
           X · @xmemecoinxrpl
         </a>
       </div>
-
-      <div class="morph-bar">
-        <div>
-          <div class="morph-label">One mark · Every form</div>
-          <div class="morph-form">Now showing: <span class="accent" id="morphForm">The Cube</span></div>
-        </div>
-        <div class="morph-dots" id="morphDots" role="group" aria-label="Choose a form of the XMEME mark"></div>
-      </div>
     </div>
+  </div>
   </div>
 
   <!-- STATS -->
@@ -455,31 +441,6 @@
         <div class="stat"><div class="num"><span class="accent">#1</span></div><div class="cap">Memecoin on the ledger</div></div>
         <div class="stat"><div class="num"><span class="accent">5</span> venues</div><div class="cap">Trading across the XRPL</div></div>
         <div class="stat"><div class="num">XM<span class="accent">Σ</span>M<span class="accent">Σ</span></div><div class="cap">One mark, every form</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRANSFORMING CLIPS -->
-  <section id="transforms" class="glow-bg">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">One mark · Every form</div>
-        <h2>The mark <span class="accent">transforms</span></h2>
-        <p>The cube doesn't sit still. Watch it change — form after form, all of it green, all of it XMΣMΣ.</p>
-      </div>
-      <div class="reel">
-        <article class="reel-card">
-          <video src="assets/community.mp4" muted loop playsinline preload="metadata" aria-label="The XMEME community climbing to the green moon, the crew, fireworks and every form"></video>
-          <div class="reel-cap"><h3>Powered by Community</h3><p>Climbing together, working together — one mark, every form.</p></div>
-        </article>
-        <article class="reel-card">
-          <video src="assets/logo-splash.mp4" muted loop playsinline preload="metadata" aria-label="The XMEME logo splashing into a green creature"></video>
-          <div class="reel-cap"><h3>The Mark Comes Alive</h3><p>The XMΣMΣ mark splashes into a creature of its own.</p></div>
-        </article>
-        <article class="reel-card">
-          <video src="assets/every-form.mp4" poster="assets/every-form-poster.jpg" muted loop playsinline preload="metadata" aria-label="Green XMEME animals: duck, dogs, ape, bull, unicorn and elephant"></video>
-          <div class="reel-cap"><h3>Every Form</h3><p>Cube to duck to gorilla to unicorn to beast — every form wears the mark.</p></div>
-        </article>
       </div>
     </div>
   </section>
@@ -713,76 +674,14 @@
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
-  /* morphing hero background: the actual transforming clips from Michael & Stone's chat,
-     then the anthem forms — cube -> logo splash -> every form -> whale -> balloon -> UFO ... */
-  var frames = Array.prototype.slice.call(document.querySelectorAll("#morphBg > *"));
-  var formLabel = document.getElementById("morphForm");
-  var dotsWrap = document.getElementById("morphDots");
+  var bgVid = document.querySelector(".morph-bg video");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var current = 0, timer = null, heroVisible = true;
-
-  var dots = frames.map(function(el, i){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.setAttribute("aria-label", "Show " + el.getAttribute("data-form"));
-    b.innerHTML = "<i></i>";
-    b.addEventListener("click", function(){ show(i); });
-    dotsWrap.appendChild(b);
-    return b;
-  });
-
-  function schedule(ms){
-    if (timer) { clearTimeout(timer); timer = null; }
-    if (reduced) return;
-    timer = setTimeout(function(){
-      if (heroVisible && !document.hidden) show(current + 1);
-      else schedule(2000);
-    }, ms);
-  }
-  function show(i){
-    current = (i + frames.length) % frames.length;
-    frames.forEach(function(el, j){
-      el.classList.toggle("active", j === current);
-      if (el.tagName === "VIDEO" && j !== current) { el.pause(); }
-    });
-    dots.forEach(function(d, j){ d.setAttribute("aria-current", j === current ? "true" : "false"); });
-    formLabel.textContent = frames[current].getAttribute("data-form");
-    var el = frames[current];
-    if (el.tagName === "VIDEO" && !reduced) {
-      try { el.currentTime = 0; } catch(e) {}
-      var p = el.play(); if (p && p.catch) p.catch(function(){});
-      /* advance when the clip ends; safety cap so a stalled clip never freezes the hero */
-      var cap = Math.min((el.duration && isFinite(el.duration) ? el.duration : 10) * 1000 + 600, 20000);
-      schedule(cap);
-    } else {
-      schedule(5200);
-    }
-  }
-
-  frames.forEach(function(el, i){
-    if (el.tagName === "VIDEO") {
-      el.addEventListener("ended", function(){ if (i === current && !reduced) show(current + 1); });
-    }
-  });
-
-  show(0);
-
-  if ("IntersectionObserver" in window) {
+  if (bgVid && reduced) { bgVid.removeAttribute("autoplay"); bgVid.pause(); }
+  if (bgVid && "IntersectionObserver" in window && !reduced) {
     new IntersectionObserver(function(entries){
-      heroVisible = entries[0].isIntersecting;
+      if (entries[0].isIntersecting) { var p = bgVid.play(); if (p && p.catch) p.catch(function(){}); }
+      else bgVid.pause();
     }, {threshold: 0.05}).observe(document.getElementById("hero"));
-  }
-
-  /* transforming clips: play only while on screen */
-  var reelVids = Array.prototype.slice.call(document.querySelectorAll(".reel-card video"));
-  if ("IntersectionObserver" in window && !reduced) {
-    var reelIO = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function(){}); }
-        else en.target.pause();
-      });
-    }, {threshold: 0.35});
-    reelVids.forEach(function(v){ reelIO.observe(v); });
   }
 })();
 </script>
