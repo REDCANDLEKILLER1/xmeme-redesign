@@ -721,10 +721,13 @@ document.getElementById('buyBtn').onclick=async function(){
  if(!connectedAddr){st.textContent='Connect your wallet first.';return;}
  if(!price){st.textContent='No live price right now — try again in a moment.';return;}
  if(!xmemeLine){
-  st.textContent='First buy needs a trustline — approve it in Xaman, then tap Buy again.';
+  st.textContent='No XMEME trustline yet — setting it automatically. Approve in Xaman and your buy continues on its own.';
+  _dbg('no trustline: auto TrustSet');
   var tr=await xamanPayload({TransactionType:'TrustSet',Account:connectedAddr,LimitAmount:{currency:CUR,issuer:ISSUER,value:'100000000000'}},'Set XMEME trustline');
-  if(tr){xmemeLine=true;_dbg('trustline set');st.textContent='Trustline set. Tap Buy XMEME to finish.';}
-  return;
+  if(!tr||!tr.txid){st.textContent='Trustline not approved — buy stopped, nothing spent.';_dbg('trustline declined');return;}
+  xmemeLine=true;_dbg('trustline set, continuing to buy automatically');
+  st.textContent='Trustline set ✓ — now approve your buy in Xaman.';
+  await new Promise(function(r){setTimeout(r,1500);});
  }
  var minXmeme=(a/price*0.97).toFixed(6);
  var tx={TransactionType:'OfferCreate',Account:connectedAddr,Flags:131072,
