@@ -84,13 +84,15 @@
   /* ---------- hero / morphing background ---------- */
   .hero{position:relative;overflow:hidden;isolation:isolate}
   .morph-bg{position:absolute;inset:0;z-index:-2;background:#03140a}
-  .morph-bg img{
+  .morph-bg img,.morph-bg video{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
     opacity:0;transform:scale(1.02);
     transition:opacity 2.2s ease,transform 8s linear;
     will-change:opacity,transform;
   }
-  .morph-bg img.active{opacity:1;transform:scale(1.1)}
+  .morph-bg img.active,.morph-bg video.active{opacity:1;transform:scale(1.1)}
+  .morph-bg video{transform:none}
+  .morph-bg video.active{transform:none}
   .hero-shade{
     position:absolute;inset:0;z-index:-1;
     background:
@@ -392,6 +394,9 @@
   <!-- HERO — morphing mark background -->
   <div class="hero" id="hero">
     <div class="morph-bg" id="morphBg" aria-hidden="true">
+      <video src="assets/cube-transform.mp4" muted playsinline preload="auto" poster="assets/asset-01.jpg" data-form="The Cube Transforming"></video>
+      <video src="assets/logo-splash.mp4" muted playsinline preload="metadata" data-form="The Mark Comes Alive"></video>
+      <video src="assets/green-animals.mp4" muted playsinline preload="metadata" data-form="Every Form"></video>
       <img src="assets/asset-01.jpg"   alt="" data-form="The Cube" />
       <img src="assets/asset-02.jpg"  alt="" data-form="The Ride" />
       <img src="assets/asset-03.jpg"  alt="" data-form="The Whale" />
@@ -674,39 +679,59 @@
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
 
-  /* morphing hero background: cube -> ride -> whale -> balloon -> UFO -> stage -> moonshot -> city -> movie */
-  var frames = Array.prototype.slice.call(document.querySelectorAll("#morphBg img"));
+  /* morphing hero background: the actual transforming clips from Michael & Stone's chat,
+     then the anthem forms — cube -> logo splash -> every form -> whale -> balloon -> UFO ... */
+  var frames = Array.prototype.slice.call(document.querySelectorAll("#morphBg > *"));
   var formLabel = document.getElementById("morphForm");
   var dotsWrap = document.getElementById("morphDots");
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var current = 0, timer = null, heroVisible = true;
 
-  var dots = frames.map(function(img, i){
+  var dots = frames.map(function(el, i){
     var b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("aria-label", "Show " + img.getAttribute("data-form"));
+    b.setAttribute("aria-label", "Show " + el.getAttribute("data-form"));
     b.innerHTML = "<i></i>";
-    b.addEventListener("click", function(){ show(i); restart(); });
+    b.addEventListener("click", function(){ show(i); });
     dotsWrap.appendChild(b);
     return b;
   });
 
+  function schedule(ms){
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (reduced) return;
+    timer = setTimeout(function(){
+      if (heroVisible && !document.hidden) show(current + 1);
+      else schedule(2000);
+    }, ms);
+  }
   function show(i){
     current = (i + frames.length) % frames.length;
-    frames.forEach(function(img, j){ img.classList.toggle("active", j === current); });
+    frames.forEach(function(el, j){
+      el.classList.toggle("active", j === current);
+      if (el.tagName === "VIDEO" && j !== current) { el.pause(); }
+    });
     dots.forEach(function(d, j){ d.setAttribute("aria-current", j === current ? "true" : "false"); });
     formLabel.textContent = frames[current].getAttribute("data-form");
-  }
-  function restart(){
-    if (timer) { clearInterval(timer); timer = null; }
-    if (reduced) return;
-    timer = setInterval(function(){
-      if (heroVisible && !document.hidden) show(current + 1);
-    }, 5200);
+    var el = frames[current];
+    if (el.tagName === "VIDEO" && !reduced) {
+      try { el.currentTime = 0; } catch(e) {}
+      var p = el.play(); if (p && p.catch) p.catch(function(){});
+      /* advance when the clip ends; safety cap so a stalled clip never freezes the hero */
+      var cap = Math.min((el.duration && isFinite(el.duration) ? el.duration : 10) * 1000 + 600, 20000);
+      schedule(cap);
+    } else {
+      schedule(5200);
+    }
   }
 
-  show(0);
-  restart();
+  frames.forEach(function(el, i){
+    if (el.tagName === "VIDEO") {
+      el.addEventListener("ended", function(){ if (i === current && !reduced) show(current + 1); });
+    }
+  });
+
+  show(reduced ? 3 : 0);
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function(entries){
