@@ -584,6 +584,9 @@ video{object-fit:cover}
 <p style="font-size:13px;color:#8fa3c8;margin-top:12px;text-align:center">You sign in your own wallet. We never hold your keys. Make good choices.</p>
 </div>
 <div id="wStatus" style="margin-top:14px;font-size:15px;color:#b9c8e4"></div>
+<details style="margin-top:16px;text-align:left"><summary style="cursor:pointer;font-weight:800;color:#8fa3c8">Debug log</summary>
+<pre id="debugLog" style="white-space:pre-wrap;word-break:break-all;background:#02060f;border:1px solid rgba(0,255,0,.3);border-radius:12px;padding:12px;font-size:12px;color:#7dff8a;max-height:220px;overflow:auto;margin-top:8px"></pre>
+<button class="btn btn-outline btn-sm" id="copyLog" style="margin-top:8px">Copy log</button></details>
 </div></div>
 </div></section>
 <script>
@@ -599,7 +602,7 @@ async function load(addr){
  try{
   var info=await rpc('account_info',{account:addr,ledger_index:'validated'});
   if(!info.account_data){st.textContent='That address was not found on the ledger.';return;}
-  bal=parseInt(info.account_data.Balance)/1e6;
+  bal=parseInt(info.account_data.Balance)/1e6;_dbg('balance: '+bal+' XRP for '+addr);
   var lines=await rpc('account_lines',{account:addr,peer:ISSUER,ledger_index:'validated'});
   var xm=0; xmemeLine=false; (lines.lines||[]).forEach(function(l){if(l.currency===CUR||l.currency==='XMEME'){xm=parseFloat(l.balance);xmemeLine=true;}}); if(typeof connectedAddr!=='undefined'&&!connectedAddr)connectedAddr=addr;
   var book=await rpc('book_offers',{taker_gets:{currency:CUR,issuer:ISSUER},taker_pays:{currency:'XRP'},ledger_index:'validated',limit:5});
@@ -655,7 +658,7 @@ async function xamanPayload(txjson,title){
 }
 document.getElementById('connectBtn').onclick=async function(){
  var btn=this;btn.disabled=true;btn.textContent='Opening Xaman...';
- var resp=await xamanPayload({TransactionType:'SignIn'},'Connect your wallet');
+ _dbg('connect: requesting Xaman SignIn payload');var resp=await xamanPayload({TransactionType:'SignIn'},'Connect your wallet');_dbg('connect: '+(resp&&resp.account?('signed '+resp.account):'cancelled/timeout'));
  btn.disabled=false;btn.textContent='Connect Xaman';
  if(resp&&resp.account){connectedAddr=resp.account;load(resp.account);}
  else document.getElementById('wStatus').textContent='Connect cancelled or timed out. Tap Connect Xaman to try again.';
@@ -673,15 +676,15 @@ document.getElementById('buyBtn').onclick=async function(){
  if(!xmemeLine){
   st.textContent='First buy needs a trustline — approve it in Xaman, then tap Buy again.';
   var tr=await xamanPayload({TransactionType:'TrustSet',Account:connectedAddr,LimitAmount:{currency:CUR,issuer:ISSUER,value:'100000000000'}},'Set XMEME trustline');
-  if(tr){xmemeLine=true;st.textContent='Trustline set. Tap Buy XMEME to finish.';}
+  if(tr){xmemeLine=true;_dbg('trustline set');st.textContent='Trustline set. Tap Buy XMEME to finish.';}
   return;
  }
  var minXmeme=(a/price*0.97).toFixed(6);
  var tx={TransactionType:'OfferCreate',Account:connectedAddr,Flags:131072,
    TakerGets:String(Math.round(a*1e6)),
    TakerPays:{currency:CUR,issuer:ISSUER,value:minXmeme}};
- var resp=await xamanPayload(tx,'Buy XMEME');
- if(resp&&resp.txid){st.innerHTML='✅ Bought! Transaction: '+resp.txid.slice(0,12)+'... Refreshing your balance.';setTimeout(function(){load(connectedAddr)},4000);}
+ _dbg('buy: '+a+' XRP, min '+minXmeme+' XMEME, sending OfferCreate');var resp=await xamanPayload(tx,'Buy XMEME');_dbg('buy result: '+JSON.stringify(resp));
+ if(resp&&resp.txid){st.innerHTML='✅ Bought! Refreshing your balance.';_congrats('You just bought XMEME with '+a+' XRP. Welcome to the movement — the cube is yours now.',resp.txid);setTimeout(function(){load(connectedAddr)},4000);}
  else st.textContent='Buy cancelled or timed out — nothing was spent.';
 };
 })();
@@ -831,6 +834,35 @@ document.getElementById('buyBtn').onclick=async function(){
 <p id="xmStatus" style="margin-top:14px;color:#b9c8e4;font-size:15px">Waiting for you to approve...</p>
 <button id="xmCancel" class="btn btn-outline" style="width:100%;margin-top:10px;min-height:50px">Cancel</button>
 </div></div>
+
+<div id="congratsModal" style="display:none;position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:20px">
+<div style="background:#070b1a;border:2px solid #00ff00;border-radius:28px;padding:36px 28px;max-width:420px;width:100%;text-align:center;box-shadow:0 0 60px rgba(0,255,0,.45)">
+<div style="font-size:64px;line-height:1">🎉</div>
+<h3 style="font-size:34px;margin:14px 0 8px">Congratulations!</h3>
+<p id="congratsText" style="font-size:19px;color:#dfffe0;line-height:1.6">You just bought XMEME.</p>
+<p style="font-size:15px;color:#8fa3c8;margin-top:10px;word-break:break-all" id="congratsTx"></p>
+<button class="btn btn-green" id="congratsClose" style="width:100%;min-height:58px;font-size:19px;margin-top:20px">Make good choices ✓</button>
+</div></div>
+<script>
+(function(){
+ var logEl=document.getElementById('debugLog');
+ window._dbg=function(msg){
+   var line='['+new Date().toLocaleTimeString()+'] '+msg;
+   if(logEl)logEl.textContent+=line+'\n';
+   console.log(line);
+ };
+ _dbg('trade page loaded');
+ var cp=document.getElementById('copyLog');
+ if(cp)cp.onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(logEl.textContent);cp.textContent='Copied ✓';};
+ window._congrats=function(text,txid){
+   document.getElementById('congratsText').textContent=text;
+   document.getElementById('congratsTx').textContent=txid?('Transaction: '+txid):'';
+   document.getElementById('congratsModal').style.display='flex';
+ };
+ document.getElementById('congratsClose').onclick=function(){
+   document.getElementById('congratsModal').style.display='none';};
+})();
+</script>
 </main>
 
 <footer>
