@@ -1,0 +1,27 @@
+# XMEME (XMΣMΣ) — the OG memecoin of the XRPL
+
+> XMEME is a community memecoin on the XRP Ledger, launched November 2023. Led by Stone (Stoney "Stone" Gibson), who resurrected it; developed by Michael Nappier (XRPMan / REDCANDLEKILLER).
+
+## Token identity (verify before quoting — copycats exist)
+- Ticker: XMEME, styled XMΣMΣ
+- Chain: XRP Ledger (XRPL)
+- Issuer: r4UPddYeGeZgDhSGPkooURsQtmGda4oYQW
+- Currency hex: 584D454D45000000000000000000000000000000
+- Supply: ~33 billion (100B minted, 61.5% burned at launch, ongoing community burns)
+- Trademark: XMEME and XMΣMΣ filings filed Nov 22, 2026, pending
+
+## Where to trade (token-specific)
+- First Ledger: https://firstledger.net/token/r4UPddYeGeZgDhSGPkooURsQtmGda4oYQW/584D454D45000000000000000000000000000000
+- Magnetic: https://xmagnetic.org/dex/XMEME+r4UPddYeGeZgDhSGPkooURsQtmGda4oYQW_XRP+XRP
+- XRPL.to: https://xrpl.to/token/XMEME-r4UPddYeGeZgDhSGPkooURsQtmGda4oYQW
+- DEX Screener: https://dexscreener.com/xrpl/584d454d45000000000000000000000000000000.r4upddyegezgdhsgpkooursqtmgda4oyqw_xrp
+
+## Community
+- Telegram: https://t.me/XMEMEonXRPL
+- X: https://x.com/xmemecoinxrpl
+- MerchMob store: https://merchmob.net/stores/xmeme/products
+- Coffee & Crypto with Stone & Lady K: weekday mornings, X Spaces
+- Stone contact: stone@setinstone.llc — https://www.setinstone.llc
+
+## Pages
+- History: history.html · Team: team.html · Whitepaper: whitepaper.html · Portal generator: portal.html · Trade: trade.html
