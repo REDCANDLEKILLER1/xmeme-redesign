@@ -470,6 +470,8 @@
     .card:hover .media img{transform:none}
   }
 .hero{min-height:100svh;display:flex;align-items:center}.hero-in{width:100%}
+html,body{height:100%;overflow:hidden}body{padding-bottom:0!important}.hero{min-height:calc(100svh - 128px);height:calc(100svh - 128px)}
+@media(max-width:860px){.hero .sub{font-size:15px}.hero h1{font-size:clamp(38px,11vw,54px)}.hero-in{padding-bottom:86px}}
 </style>
 
 <style>
@@ -501,6 +503,17 @@ main{animation:pagein .5s ease both}
 @media(prefers-reduced-motion:reduce){main{animation:none}.menu-overlay a.big{transition:none}}
 </style>
 <link rel="manifest" href="manifest.json" /><meta name="theme-color" content="#070b1a" /><link rel="apple-touch-icon" href="assets/icon-512.png" />
+
+<style>
+/* TOP TABS + iPhone */
+.toptabs{position:sticky;top:64px;z-index:49;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 14px;background:rgba(3,8,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,255,0,.25)}
+.toptabs::-webkit-scrollbar{display:none}
+.toptabs a{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(0,255,0,.55);color:#dfffe0;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.02em;background:rgba(0,255,0,.07);-webkit-tap-highlight-color:transparent}
+.toptabs a.active{background:#00ff00;color:#04150a;box-shadow:0 0 18px rgba(0,255,0,.55)}
+@media(min-width:861px){.toptabs{top:72px;justify-content:center}.toptabs a{flex:0 0 auto}}
+@supports(padding:max(0px)){.tabbar{bottom:max(10px,env(safe-area-inset-bottom))}}
+video{object-fit:cover}
+</style>
 </head>
 <body>
 
@@ -518,12 +531,12 @@ main{animation:pagein .5s ease both}
       <a href="index.html#trading">Trading</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="btn btn-green btn-sm header-cta" href="#trading">Trade XMEME</a>
+    <a class="btn btn-green btn-sm header-cta" href="trade.html">Trade XMEME</a>
   </div>
 </header>
+<nav class="toptabs" aria-label="Pages"><a class="active" href="index.html">Home</a><a href="history.html">History</a><a href="team.html">Team</a><a href="whitepaper.html">Paper</a><a href="portal.html">Portal</a><a href="trade.html">Trade</a></nav>
 
 <main id="top">
-
   <!-- HERO — morphing mark background -->
   <div class="hero" id="hero">
     <div class="morph-bg" aria-hidden="true">
@@ -536,7 +549,7 @@ main{animation:pagein .5s ease both}
       <h1><span style="animation-delay:.15s" class="w">The</span> <span style="animation-delay:.32s" class="w num1">#1</span> <span style="animation-delay:.49s" class="w">XRP</span> <span style="animation-delay:.72s" class="w">memecoin.</span><br /><span style="animation-delay:.95s" class="w">XMΣMΣ</span> <span style="animation-delay:1.12s" class="w">is</span> <span class="different" aria-label="different."><span class="fl" aria-hidden="true">d</span><span class="fl" aria-hidden="true">i</span><span class="fl" aria-hidden="true">f</span><span class="fl" aria-hidden="true">f</span><span class="fl" aria-hidden="true">e</span><span class="fl" aria-hidden="true">r</span><span class="fl" aria-hidden="true">e</span><span class="fl" aria-hidden="true">n</span><span class="fl" aria-hidden="true">t</span><span class="fl" aria-hidden="true">.</span></span></h1>
       <p class="sub">Blending humor, community, and blockchain brilliance — grown into the #1 memecoin on the ledger, powered by a passionate community. <strong>XMEME isn’t just a token — it’s a movement.</strong></p>
       <div class="hero-ctas">
-        <a class="btn btn-green" href="#trading">Trade across the XRPL</a>
+        <a class="btn btn-green" href="trade.html">Trade across the XRPL</a>
         <a class="btn btn-outline" href="history.html#anthem">▶&nbsp; Watch the anthem</a>
       </div>
       <div class="social-chips">
@@ -552,179 +565,6 @@ main{animation:pagein .5s ease both}
     </div>
   </div>
   </div>
-
-  <!-- STATS -->
-  <section class="tight-top" aria-label="XMEME at a glance">
-    <div class="wrap">
-      <div class="stats">
-        <div class="stat"><div class="num">Nov <span class="accent">2023</span></div><div class="cap">Born on the XRPL — the OG</div></div>
-        <div class="stat"><div class="num"><span class="accent">#1</span></div><div class="cap">Memecoin on the ledger</div></div>
-        <div class="stat"><div class="num"><span class="accent">5</span> venues</div><div class="cap">Trading across the XRPL</div></div>
-        <div class="stat"><div class="num">XM<span class="accent">Σ</span>M<span class="accent">Σ</span></div><div class="cap">One mark, every form</div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section id="story" class="glow-bg">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Our Story</div>
-        <h2>How it <span class="accent">started</span></h2>
-        <p>Three years, one green cube. Born in November 2023, tested by everything the ledger could throw at it, and resurrected by the community that refused to let it die.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="media"><img src="assets/frame-10.jpg" alt="The green XMEME cube washed up on a beach" loading="lazy" /></div>
-          <div class="body">
-            <div class="icon-chip" aria-hidden="true">Σ</div>
-            <h3>Nov 2023 · The birth</h3>
-            <p>The Telegram room opened November 1, 2023, and the token launched the next day at 0.00001 XRP — with 61.5% of the supply burned right at launch. Within the month the community voted to burn the 4 billion presale-reward allocation instead of taking the airdrop, and December's 50 OG badge NFTs sold out in about 45 minutes, proceeds to buyback and burn. Stone was in that room from the first week, trying to buy in like everybody else.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="media"><img src="assets/frame-11.jpg" alt="The XMEME crew in green working together in the control room" loading="lazy" /></div>
-          <div class="body">
-            <div class="icon-chip" aria-hidden="true">↑</div>
-            <h3>2024 · The hard years</h3>
-            <p>Scam FUD, dumps, quiet months — XMEME took every hit a memecoin can take and stayed standing. The community answered with work: a Reward Program for holders in March 2024, a Community Burn Wallet with Monday burns that cut supply from 100 billion toward 33 billion, and one rule from day one that still stands — no one from the XMEME team will DM you first. Stone stepped up as admin in February 2024 and never left the room.</p>
-          </div>
-        </article>
-        <article class="card">
-          <div class="media"><img src="assets/frame-12.jpg" alt="The XMEME cube lighting up the city skyline at night" loading="lazy" /></div>
-          <div class="body">
-            <div class="icon-chip" aria-hidden="true">✕</div>
-            <h3>2025 · The resurrection</h3>
-            <p>Stone took the wheel and resurrected XMEME — new energy, the XMΣMΣ sigma mark, and a developer brought on about a year ago to build behind the cube. The anthem film, Coffee &amp; Crypto every weekday morning, the Tangem tour, trademark filings — the OG memecoin of the XRPL, alive again and just getting started.</p>
-          </div>
-        </article>
-      </div>
-      <p class="quote-band">“XMEME isn’t just a token — <span class="accent">it’s a movement.</span>”</p>
-    </div>
-  </section>
-
-  <!-- VISION -->
-  <section id="vision">
-    <div class="wrap">
-      <div class="split">
-        <div class="copy">
-          <div class="eyebrow">The Vision</div>
-          <h2>What’s <span class="accent">next</span></h2>
-          <p>We’re building more than a memecoin — we’re creating a movement. XMEME unites humor, community, and innovation to showcase the true potential of the XRPL.</p>
-          <p>The goal is simple to say and hard to do: prove that memecoins can build thriving communities and push boundaries, right here on the ledger.</p>
-          <div class="pillars">
-            <span class="pillar">Humor</span>
-            <span class="pillar">Community</span>
-            <span class="pillar">Innovation</span>
-          </div>
-        </div>
-        <div class="visual" aria-hidden="true">
-          <div class="cube-scene">
-            <div class="cube">
-              <div class="face f-front"><span class="word">XMEME</span></div>
-              <div class="face f-back"><span class="word">XMEME</span></div>
-              <div class="face f-right"><span class="big">Σ</span></div>
-              <div class="face f-left"><span class="big">Σ</span></div>
-              <div class="face f-top"><span class="big">✕</span></div>
-              <div class="face f-bottom"><span class="big">✕</span></div>
-            </div>
-          </div>
-          <div class="visual-cap">The cube never sits still</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TRADING -->
-  <section id="trading" class="glow-bg">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Trading</div>
-        <h2>Trading across <span class="accent">the XRPL</span></h2>
-        <p>XMEME trades on the venues the XRPL community already uses. Pick your door — they all lead to the same green cube.</p>
-      </div>
-      <div class="venues">
-        <a class="venue" href="https://firstledger.net" target="_blank" rel="noopener">
-          <div class="v-top"><h3>First Ledger</h3><span class="arrow" aria-hidden="true">↗</span></div>
-          <span class="domain">firstledger.net</span>
-          <p>The XRPL-native launchpad and trading venue where memecoins make their name.</p>
-        </a>
-        <a class="venue" href="https://dexscreener.com" target="_blank" rel="noopener">
-          <div class="v-top"><h3>Dex Screener</h3><span class="arrow" aria-hidden="true">↗</span></div>
-          <span class="domain">dexscreener.com</span>
-          <p>Charts and pairs at a glance — watch XMEME move in real time.</p>
-        </a>
-        <a class="venue" href="https://xmagnetic.org" target="_blank" rel="noopener">
-          <div class="v-top"><h3>Magnetic</h3><span class="arrow" aria-hidden="true">↗</span></div>
-          <span class="domain">xmagnetic.org</span>
-          <p>The Magnetic DEX — swap and trade XRPL tokens from your own wallet.</p>
-        </a>
-        <a class="venue" href="https://xrpl.to" target="_blank" rel="noopener">
-          <div class="v-top"><h3>XRPL.to</h3><span class="arrow" aria-hidden="true">↗</span></div>
-          <span class="domain">xrpl.to</span>
-          <p>The XRPL token explorer and DEX — prices, holders, and trading in one place.</p>
-        </a>
-        <a class="venue" href="https://sologenic.org" target="_blank" rel="noopener">
-          <div class="v-top"><h3>Sologenic</h3><span class="arrow" aria-hidden="true">↗</span></div>
-          <span class="domain">sologenic.org</span>
-          <p>The Sologenic DEX ecosystem, built on the XRP Ledger.</p>
-        </a>
-        <a class="venue" href="#community">
-          <div class="v-top"><h3>New here?</h3><span class="arrow" aria-hidden="true">→</span></div>
-          <span class="domain">Start with the community</span>
-          <p>Ask anything in Telegram or on X — the community will point you the right way.</p>
-        </a>
-      </div>
-      <p class="venues-note">Venue links open each platform’s homepage. Always verify you’re trading the real XMEME before you swap.</p>
-    </div>
-  </section>
-
-
-  <!-- PAGES -->
-  <section id="pages" class="glow-bg">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Go deeper</div>
-        <h2>Three more <span class="accent">rooms</span></h2>
-        <p>The front page is the showpiece. The proof lives in here.</p>
-      </div>
-      <div class="grid-3">
-        <article class="card"><div class="body">
-          <div class="icon-chip" aria-hidden="true">Σ</div>
-          <h3>The Full Story</h3>
-          <p>Three years, chapter by chapter — the birth, the mania, the hard years, the resurrection. The anthem plays behind it.</p>
-          <p style="margin-top:16px"><a class="btn btn-green btn-sm" href="history.html">Read the history</a></p>
-        </div></article>
-        <article class="card"><div class="body">
-          <div class="icon-chip" aria-hidden="true">↑</div>
-          <h3>The Team</h3>
-          <p>Stone resurrected it. Michael builds for it. Coffee &amp; Crypto, the Tangem tour, and Hanging with Stone.</p>
-          <p style="margin-top:16px"><a class="btn btn-green btn-sm" href="team.html">Meet the team</a></p>
-        </div></article>
-        <article class="card"><div class="body">
-          <div class="icon-chip" aria-hidden="true">✕</div>
-          <h3>The Whitepaper</h3>
-          <p>Vision, tokenomics, roadmap — burns, rewards, issuer, and plain talk, written by the developer.</p>
-          <p style="margin-top:16px"><a class="btn btn-green btn-sm" href="whitepaper.html">Read the whitepaper</a></p>
-        </div></article>
-      </div>
-    </div>
-  </section>
-  <!-- COMMUNITY CTA -->
-  <section id="community">
-    <div class="wrap">
-      <div class="cta-band">
-        <div class="eyebrow">Join the movement</div>
-        <h2>Memes meet the <span class="accent">future of finance</span></h2>
-        <p>A little humor, a lot of ambition, and endless potential. Come stand with the community that made XMEME #1 on the ledger.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-green" href="https://t.me/xmemecoinxrpl" target="_blank" rel="noopener">Join the Telegram</a>
-          <a class="btn btn-outline" href="https://x.com/xmemecoinxrpl" target="_blank" rel="noopener">Follow on X</a>
-        </div>
-        <div class="cta-handle">Everywhere as <span class="accent">@xmemecoinxrpl</span></div>
-      </div>
-    </div>
-  </section>
 
 </main>
 
@@ -743,7 +583,7 @@ main{animation:pagein .5s ease both}
           <h4>Explore</h4>
           <a href="#story">Our Story</a>
           <a href="#vision">The Vision</a>
-          <a href="#trading">Trading</a>
+          <a href="trade.html">Trading</a>
           <a href="history.html#anthem">The Anthem</a>
           <a href="#whitepaper">Whitepaper</a>
         </div>

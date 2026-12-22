@@ -501,6 +501,17 @@ main{animation:pagein .5s ease both}
 @media(prefers-reduced-motion:reduce){main{animation:none}.menu-overlay a.big{transition:none}}
 </style>
 <link rel="manifest" href="manifest.json" /><meta name="theme-color" content="#070b1a" /><link rel="apple-touch-icon" href="assets/icon-512.png" />
+
+<style>
+/* TOP TABS + iPhone */
+.toptabs{position:sticky;top:64px;z-index:49;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:10px 14px;background:rgba(3,8,18,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(0,255,0,.25)}
+.toptabs::-webkit-scrollbar{display:none}
+.toptabs a{flex:1 0 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:10px 18px;border-radius:999px;border:1.5px solid rgba(0,255,0,.55);color:#dfffe0;text-decoration:none;font-weight:800;font-size:15px;letter-spacing:.02em;background:rgba(0,255,0,.07);-webkit-tap-highlight-color:transparent}
+.toptabs a.active{background:#00ff00;color:#04150a;box-shadow:0 0 18px rgba(0,255,0,.55)}
+@media(min-width:861px){.toptabs{top:72px;justify-content:center}.toptabs a{flex:0 0 auto}}
+@supports(padding:max(0px)){.tabbar{bottom:max(10px,env(safe-area-inset-bottom))}}
+video{object-fit:cover}
+</style>
 </head>
 <body>
 
@@ -515,12 +526,13 @@ main{animation:pagein .5s ease both}
       <a href="history.html">History</a>
       <a href="team.html">Team</a>
       <a href="whitepaper.html">Whitepaper</a>
-      <a href="index.html#trading">Trading</a>
+      <a href="trade.html">Trading</a>
     </nav>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <a class="btn btn-green btn-sm header-cta" href="index.html#trading">Trade XMEME</a>
+    <a class="btn btn-green btn-sm header-cta" href="trade.html">Trade XMEME</a>
   </div>
 </header>
+<nav class="toptabs" aria-label="Pages"><a href="index.html">Home</a><a href="history.html">History</a><a class="active" href="team.html">Team</a><a href="whitepaper.html">Paper</a><a href="portal.html">Portal</a><a href="trade.html">Trade</a></nav>
 
 <main id="top">
 
@@ -644,7 +656,7 @@ main{animation:pagein .5s ease both}
   }
 })();
 </script>
-<div class="menu-overlay" id="menuOverlay" aria-hidden="true"><a class="big" style="transition-delay:0ms" href="index.html">Home<small>The showpiece</small></a><a class="big" style="transition-delay:60ms" href="history.html">History<small>Three years, one cube</small></a><a class="big active" style="transition-delay:120ms" href="team.html">Team<small>Behind the cube</small></a><a class="big" style="transition-delay:180ms" href="whitepaper.html">Paper<small>The important stuff</small></a><a class="big" style="transition-delay:240ms" href="portal.html">Portal<small>Make your ring</small></a><a class="big" style="transition-delay:300ms" href="index.html#trading">Trading<small>Five venues</small></a><div class="menu-foot">XMΣMΣ · The #1 XRP memecoin · Make good choices.</div></div><nav class="tabbar" aria-label="App tabs"><a href="index.html"><span class="ic">⌂</span>Home</a><a href="history.html"><span class="ic">Σ</span>History</a><a class="active" href="team.html"><span class="ic">◉</span>Team</a><a href="whitepaper.html"><span class="ic">▤</span>Paper</a><a href="portal.html"><span class="ic">◎</span>Portal</a><a href="index.html#trading"><span class="ic">⇄</span>Trade</a></nav><script>
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true"><a class="big" style="transition-delay:0ms" href="index.html">Home<small>The showpiece</small></a><a class="big" style="transition-delay:60ms" href="history.html">History<small>Three years, one cube</small></a><a class="big active" style="transition-delay:120ms" href="team.html">Team<small>Behind the cube</small></a><a class="big" style="transition-delay:180ms" href="whitepaper.html">Paper<small>The important stuff</small></a><a class="big" style="transition-delay:240ms" href="portal.html">Portal<small>Make your ring</small></a><a class="big" style="transition-delay:300ms" href="trade.html">Trading<small>Five venues</small></a><div class="menu-foot">XMΣMΣ · The #1 XRP memecoin · Make good choices.</div></div><nav class="tabbar" aria-label="App tabs"><a href="index.html"><span class="ic">⌂</span>Home</a><a href="history.html"><span class="ic">Σ</span>History</a><a class="active" href="team.html"><span class="ic">◉</span>Team</a><a href="whitepaper.html"><span class="ic">▤</span>Paper</a><a href="portal.html"><span class="ic">◎</span>Portal</a><a href="trade.html"><span class="ic">⇄</span>Trade</a></nav><script>
 (function(){var b=document.getElementById('burger'),m=document.getElementById('menuOverlay');
 function toggle(force){var open=force!==undefined?force:!m.classList.contains('open');
 m.classList.toggle('open',open);b.classList.toggle('open',open);
