@@ -97,7 +97,7 @@
     position:absolute;inset:0;z-index:-1;
     background:
       radial-gradient(ellipse 90% 60% at 50% 0%,rgba(0,255,0,.13),transparent 60%),
-      linear-gradient(180deg,rgba(2,6,4,.72) 0%,rgba(2,6,4,.55) 42%,rgba(2,6,4,.88) 82%,var(--bg) 100%),
+      linear-gradient(180deg,rgba(2,6,4,.58) 0%,rgba(2,6,4,.36) 42%,rgba(2,6,4,.82) 82%,var(--bg) 100%),
       linear-gradient(90deg,rgba(2,6,4,.55),transparent 30%,transparent 70%,rgba(2,6,4,.55));
   }
   .hero-in{padding:118px 0 96px;text-align:center}
@@ -148,6 +148,17 @@
   .morph-dots button i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.32);display:block;transition:background .3s,box-shadow .3s,transform .3s}
   .morph-dots button:hover i{background:rgba(255,255,255,.7)}
   .morph-dots button[aria-current="true"] i{background:var(--green);box-shadow:0 0 12px var(--green);transform:scale(1.35)}
+
+  /* ---------- transforming clips reel ---------- */
+  .reel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .reel-card{border:1px solid var(--green-border);border-radius:24px;overflow:hidden;background:#000;
+    box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 rgba(0,255,0,0);transition:border-color .25s,box-shadow .25s}
+  .reel-card:hover{border-color:var(--green);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 34px rgba(0,255,0,.18)}
+  .reel-card video{width:100%;aspect-ratio:4/5;object-fit:contain;background:#000;display:block}
+  .reel-cap{padding:18px 20px 20px;background:linear-gradient(165deg,var(--card-1),var(--card-2) 135%)}
+  .reel-cap h3{font-size:20px}
+  .reel-cap p{margin-top:6px;color:var(--muted);font-size:15.5px}
+  @media (max-width:900px){.reel{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0;position:relative}
@@ -394,9 +405,6 @@
   <!-- HERO — morphing mark background -->
   <div class="hero" id="hero">
     <div class="morph-bg" id="morphBg" aria-hidden="true">
-      <video src="assets/cube-transform.mp4" muted playsinline preload="auto" poster="assets/asset-01.jpg" data-form="The Cube Transforming"></video>
-      <video src="assets/logo-splash.mp4" muted playsinline preload="metadata" data-form="The Mark Comes Alive"></video>
-      <video src="assets/green-animals.mp4" muted playsinline preload="metadata" data-form="Every Form"></video>
       <img src="assets/asset-01.jpg"   alt="" data-form="The Cube" />
       <img src="assets/asset-02.jpg"  alt="" data-form="The Ride" />
       <img src="assets/asset-03.jpg"  alt="" data-form="The Whale" />
@@ -446,6 +454,31 @@
         <div class="stat"><div class="num"><span class="accent">#1</span></div><div class="cap">Memecoin on the ledger</div></div>
         <div class="stat"><div class="num"><span class="accent">5</span> venues</div><div class="cap">Trading across the XRPL</div></div>
         <div class="stat"><div class="num">XM<span class="accent">Σ</span>M<span class="accent">Σ</span></div><div class="cap">One mark, every form</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSFORMING CLIPS -->
+  <section id="transforms" class="glow-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">One mark · Every form</div>
+        <h2>The mark <span class="accent">transforms</span></h2>
+        <p>The cube doesn't sit still. Watch it change — form after form, all of it green, all of it XMΣMΣ.</p>
+      </div>
+      <div class="reel">
+        <article class="reel-card">
+          <video src="assets/cube-transform.mp4" muted loop playsinline preload="metadata" poster="assets/asset-01.jpg" aria-label="The green XMEME cube transforming into other forms"></video>
+          <div class="reel-cap"><h3>The Cube Transforming</h3><p>The cube melts, stretches, and becomes something new.</p></div>
+        </article>
+        <article class="reel-card">
+          <video src="assets/logo-splash.mp4" muted loop playsinline preload="metadata" aria-label="The XMEME logo splashing into a green creature"></video>
+          <div class="reel-cap"><h3>The Mark Comes Alive</h3><p>The XMΣMΣ mark splashes into a creature of its own.</p></div>
+        </article>
+        <article class="reel-card">
+          <video src="assets/green-animals.mp4" muted loop playsinline preload="metadata" aria-label="Green XMEME animals: duck, dogs, ape, bull, unicorn and elephant"></video>
+          <div class="reel-cap"><h3>Every Form</h3><p>Duck, dogs, ape, bull, unicorn, elephant — every form wears the mark.</p></div>
+        </article>
       </div>
     </div>
   </section>
@@ -731,12 +764,24 @@
     }
   });
 
-  show(reduced ? 3 : 0);
+  show(0);
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function(entries){
       heroVisible = entries[0].isIntersecting;
     }, {threshold: 0.05}).observe(document.getElementById("hero"));
+  }
+
+  /* transforming clips: play only while on screen */
+  var reelVids = Array.prototype.slice.call(document.querySelectorAll(".reel-card video"));
+  if ("IntersectionObserver" in window && !reduced) {
+    var reelIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { var p = en.target.play(); if (p && p.catch) p.catch(function(){}); }
+        else en.target.pause();
+      });
+    }, {threshold: 0.35});
+    reelVids.forEach(function(v){ reelIO.observe(v); });
   }
 })();
 </script>
