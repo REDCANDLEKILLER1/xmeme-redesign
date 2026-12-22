@@ -86,19 +86,19 @@
   .morph-bg{position:absolute;inset:0;z-index:-2;background:#03140a}
   .morph-bg img,.morph-bg video{
     position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-    opacity:0;transform:scale(1.02);
-    transition:opacity 2.2s ease,transform 8s linear;
+    opacity:0;filter:brightness(1.14) saturate(1.12);
+    transition:opacity 2.2s ease;
     will-change:opacity,transform;
   }
-  .morph-bg img.active,.morph-bg video.active{opacity:1;transform:scale(1.1)}
+  .morph-bg img.active,.morph-bg video.active{opacity:1}
   .morph-bg video{transform:none}
   .morph-bg video.active{transform:none}
   .hero-shade{
     position:absolute;inset:0;z-index:-1;
     background:
       radial-gradient(ellipse 90% 60% at 50% 0%,rgba(0,255,0,.13),transparent 60%),
-      linear-gradient(180deg,rgba(2,6,4,.58) 0%,rgba(2,6,4,.36) 42%,rgba(2,6,4,.82) 82%,var(--bg) 100%),
-      linear-gradient(90deg,rgba(2,6,4,.55),transparent 30%,transparent 70%,rgba(2,6,4,.55));
+      linear-gradient(180deg,rgba(2,6,4,.42) 0%,rgba(2,6,4,.16) 42%,rgba(2,6,4,.72) 82%,var(--bg) 100%),
+      linear-gradient(90deg,rgba(2,6,4,.32),transparent 30%,transparent 70%,rgba(2,6,4,.32));
   }
   .hero-in{padding:118px 0 96px;text-align:center}
   .eyebrow-pill{
@@ -159,6 +159,7 @@
   .reel-cap h3{font-size:20px}
   .reel-cap p{margin-top:6px;color:var(--muted);font-size:15.5px}
   @media (max-width:900px){.reel{grid-template-columns:1fr;max-width:440px;margin:0 auto}}
+  @media (max-width:700px){.morph-bg img{object-position:68% center}}
 
   /* ---------- sections ---------- */
   section{padding:96px 0;position:relative}
@@ -501,7 +502,7 @@
           </div>
         </article>
         <article class="card">
-          <div class="media"><img src="assets/asset-11.jpg" alt="A green XMEME hot-air balloon rising into the sky" loading="lazy" /></div>
+          <div class="media"><img src="assets/asset-11.jpg" alt="The XMEME crew in green working together in the control room" loading="lazy" /></div>
           <div class="body">
             <div class="icon-chip" aria-hidden="true">↑</div>
             <h3>Powered by community</h3>
@@ -509,7 +510,7 @@
           </div>
         </article>
         <article class="card">
-          <div class="media"><img src="assets/asset-12.jpg" alt="The XMEME stage show under green lights, X emblem front and center" loading="lazy" /></div>
+          <div class="media"><img src="assets/asset-12.jpg" alt="The XMEME cube lighting up the city skyline at night" loading="lazy" /></div>
           <div class="body">
             <div class="icon-chip" aria-hidden="true">✕</div>
             <h3>More than a token</h3>
