@@ -595,6 +595,88 @@ document.addEventListener('DOMContentLoaded',function(){
       <p class="sub">Five venues across the ledger. Verify the issuer, make good choices.</p>
     </div>
   </div>
+
+<section id="wallet" class="glow-bg"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Buy XMEME</div>
+<h2>Connect. See your bag. <span class="accent">Buy the cube.</span></h2>
+<p>One little window. Your XRP, your XMEME, one amount, one button. Nothing else.</p></div>
+<div class="card" style="max-width:560px;margin:0 auto"><div class="body" style="text-align:center">
+<div id="wDisconnected">
+<button class="btn btn-green" id="connectBtn" style="width:100%;min-height:60px;font-size:19px">Connect Wallet</button>
+<p style="margin-top:14px;font-size:15px;color:#8fa3c8">or paste your XRPL address to look:</p>
+<input id="addrInput" placeholder="r..." style="width:100%;min-height:52px;border-radius:14px;border:1.5px solid rgba(0,255,0,.5);background:#050a18;color:#fff;padding:12px 16px;font-size:16px;margin-top:8px" />
+<button class="btn btn-outline" id="lookBtn" style="width:100%;margin-top:10px;min-height:52px">Show my balance</button>
+</div>
+<div id="wConnected" style="display:none;text-align:left">
+<div style="font-size:14px;color:#8fa3c8;word-break:break-all" id="wAddr"></div>
+<div style="display:flex;gap:12px;margin:16px 0">
+<div style="flex:1;background:rgba(0,255,0,.07);border:1px solid rgba(0,255,0,.35);border-radius:16px;padding:16px;text-align:center"><div style="font-size:13px;color:#8fa3c8">YOUR XRP</div><div id="wXrp" style="font-size:26px;font-weight:800">—</div></div>
+<div style="flex:1;background:rgba(0,255,0,.07);border:1px solid rgba(0,255,0,.35);border-radius:16px;padding:16px;text-align:center"><div style="font-size:13px;color:#8fa3c8">YOUR XMEME</div><div id="wXmeme" style="font-size:26px;font-weight:800;color:#00ff00">—</div></div>
+</div>
+<label style="font-weight:800">Buy with how much XRP?</label>
+<input id="buyAmt" type="number" min="0" step="any" placeholder="10" style="width:100%;min-height:56px;border-radius:14px;border:1.5px solid rgba(0,255,0,.5);background:#050a18;color:#fff;padding:12px 16px;font-size:20px;margin:8px 0" />
+<div style="display:flex;gap:8px;margin-bottom:14px">
+<button class="btn btn-outline btn-sm pct" data-p="25" style="flex:1">25%</button>
+<button class="btn btn-outline btn-sm pct" data-p="50" style="flex:1">50%</button>
+<button class="btn btn-outline btn-sm pct" data-p="75" style="flex:1">75%</button>
+<button class="btn btn-outline btn-sm pct" data-p="100" style="flex:1">MAX</button></div>
+<div id="buyEst" style="font-size:17px;margin-bottom:14px;color:#b9c8e4">Enter an amount — we'll show roughly how much XMEME it buys.</div>
+<button class="btn btn-green" id="buyBtn" style="width:100%;min-height:62px;font-size:20px">Buy XMEME</button>
+<p style="font-size:13px;color:#8fa3c8;margin-top:12px;text-align:center">You sign in your own wallet. We never hold your keys. Make good choices.</p>
+</div>
+<div id="wStatus" style="margin-top:14px;font-size:15px;color:#b9c8e4"></div>
+</div></div>
+</div></section>
+<script>
+(function(){
+var ISSUER='r4UPddYeGeZgDhSGPkooURsQtmGda4oYQW', CUR='584D454D45000000000000000000000000000000';
+var bal=0, price=0;
+function fmt(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e3?(n/1e3).toFixed(2)+'K':n.toFixed(2)}
+async function rpc(method,params){
+ var r=await fetch('https://xrplcluster.com/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({method:method,params:[params]})});
+ var j=await r.json(); return j.result;}
+async function load(addr){
+ var st=document.getElementById('wStatus'); st.textContent='Reading the ledger...';
+ try{
+  var info=await rpc('account_info',{account:addr,ledger_index:'validated'});
+  if(!info.account_data){st.textContent='That address was not found on the ledger.';return;}
+  bal=parseInt(info.account_data.Balance)/1e6;
+  var lines=await rpc('account_lines',{account:addr,peer:ISSUER,ledger_index:'validated'});
+  var xm=0; (lines.lines||[]).forEach(function(l){if(l.currency===CUR||l.currency==='XMEME')xm=parseFloat(l.balance)});
+  var book=await rpc('book_offers',{taker_gets:{currency:CUR,issuer:ISSUER},taker_pays:{currency:'XRP'},ledger_index:'validated',limit:5});
+  if(book.offers&&book.offers.length){var o=book.offers[0];price=(parseInt(o.TakerPays)/1e6)/parseFloat(o.TakerGets.value);}
+  document.getElementById('wDisconnected').style.display='none';
+  document.getElementById('wConnected').style.display='block';
+  document.getElementById('wAddr').textContent=addr;
+  document.getElementById('wXrp').textContent=fmt(bal);
+  document.getElementById('wXmeme').textContent=fmt(xm);
+  st.textContent=price?('Best ask right now: about '+price.toFixed(8)+' XRP per XMEME.'):'';
+  est();
+ }catch(e){st.textContent='Could not reach the ledger. Try again in a moment.';}
+}
+function est(){
+ var a=parseFloat(document.getElementById('buyAmt').value)||0;
+ var el=document.getElementById('buyEst');
+ if(a>0&&price>0)el.innerHTML='≈ <b style="color:#00ff00">'+fmt(a/price)+' XMEME</b> for '+a+' XRP (before ledger fees, at the best ask)';
+ else if(a>0)el.textContent='Price unavailable right now — the buy still works in your wallet.';
+}
+document.getElementById('lookBtn').onclick=function(){
+ var a=document.getElementById('addrInput').value.trim();
+ if(!/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a)){document.getElementById('wStatus').textContent='That does not look like an XRPL address (starts with r).';return;}
+ load(a);};
+document.getElementById('connectBtn').onclick=function(){
+ document.getElementById('wStatus').innerHTML='Wallet connect is being wired up. For now, paste your address above to see your balance — buying opens in your wallet app.';
+ document.getElementById('addrInput').focus();};
+document.getElementById('buyAmt').oninput=est;
+document.querySelectorAll('.pct').forEach(function(b){b.onclick=function(){
+ var usable=Math.max(0,bal-2); document.getElementById('buyAmt').value=(usable*parseInt(b.dataset.p)/100).toFixed(2); est();}});
+document.getElementById('buyBtn').onclick=function(){
+ var a=parseFloat(document.getElementById('buyAmt').value)||0;
+ if(a<=0){document.getElementById('wStatus').textContent='Enter how much XRP first.';return;}
+ document.getElementById('wStatus').textContent='Signing opens in your wallet app — connect wiring is next. Your amount: '+a+' XRP of XMEME.';};
+})();
+</script>
+
   <!-- STATS -->
   <section class="tight-top" aria-label="XMEME at a glance">
     <div class="wrap">
