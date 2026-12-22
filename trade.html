@@ -642,7 +642,7 @@ async function load(addr){
   if(!info.account_data){st.textContent='That address was not found on the ledger.';return;}
   bal=parseInt(info.account_data.Balance)/1e6;
   var lines=await rpc('account_lines',{account:addr,peer:ISSUER,ledger_index:'validated'});
-  var xm=0; (lines.lines||[]).forEach(function(l){if(l.currency===CUR||l.currency==='XMEME')xm=parseFloat(l.balance)});
+  var xm=0; xmemeLine=false; (lines.lines||[]).forEach(function(l){if(l.currency===CUR||l.currency==='XMEME'){xm=parseFloat(l.balance);xmemeLine=true;}}); if(typeof connectedAddr!=='undefined'&&!connectedAddr)connectedAddr=addr;
   var book=await rpc('book_offers',{taker_gets:{currency:CUR,issuer:ISSUER},taker_pays:{currency:'XRP'},ledger_index:'validated',limit:5});
   if(book.offers&&book.offers.length){var o=book.offers[0];price=(parseInt(o.TakerPays)/1e6)/parseFloat(o.TakerGets.value);}
   document.getElementById('wDisconnected').style.display='none';
@@ -664,16 +664,65 @@ document.getElementById('lookBtn').onclick=function(){
  var a=document.getElementById('addrInput').value.trim();
  if(!/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a)){document.getElementById('wStatus').textContent='That does not look like an XRPL address (starts with r).';return;}
  load(a);};
-document.getElementById('connectBtn').onclick=function(){
- document.getElementById('wStatus').innerHTML='Wallet connect is being wired up. For now, paste your address above to see your balance — buying opens in your wallet app.';
- document.getElementById('addrInput').focus();};
+
+var PROXY='https://main-xaman--redcandlekiller.replit.app';
+var connectedAddr=null, xmemeLine=false, pollTimer=null;
+async function xamanPayload(txjson,title){
+ var st=document.getElementById('wStatus');
+ try{
+  var r=await fetch(PROXY+'/api/payload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({txjson:txjson})});
+  var d=await r.json();
+  if(!d.uuid)throw new Error('no uuid');
+  var m=document.getElementById('xamanModal');m.style.display='flex';
+  document.getElementById('xmTitle').textContent=title;
+  var qr=document.getElementById('xmQr');
+  if(d.refs&&d.refs.qr_png){qr.src=d.refs.qr_png;qr.style.display='block';}
+  document.getElementById('xmLink').href=(d.next&&d.next.always)||'#';
+  document.getElementById('xmStatus').textContent='Tap Open in Xaman, or scan the code. Waiting...';
+  return await new Promise(function(resolve){
+   var tries=0;
+   document.getElementById('xmCancel').onclick=function(){clearInterval(pollTimer);m.style.display='none';resolve(null);};
+   pollTimer=setInterval(async function(){
+    tries++; if(tries>120){clearInterval(pollTimer);m.style.display='none';resolve(null);return;}
+    try{var rr=await fetch(PROXY+'/api/payload/'+d.uuid);var ss=await rr.json();
+     if(ss.meta&&ss.meta.signed===true){clearInterval(pollTimer);m.style.display='none';resolve(ss.response);}
+     else if(ss.meta&&ss.meta.resolved&&ss.meta.signed===false){clearInterval(pollTimer);m.style.display='none';resolve(null);}
+    }catch(e){}
+   },2500);
+  });
+ }catch(e){st.textContent='Could not reach Xaman connect. Check your connection and try again.';return null;}
+}
+document.getElementById('connectBtn').onclick=async function(){
+ var btn=this;btn.disabled=true;btn.textContent='Opening Xaman...';
+ var resp=await xamanPayload({TransactionType:'SignIn'},'Connect your wallet');
+ btn.disabled=false;btn.textContent='Connect Wallet';
+ if(resp&&resp.account){connectedAddr=resp.account;load(resp.account);}
+ else document.getElementById('wStatus').textContent='Connect cancelled or timed out. Tap Connect Wallet to try again.';
+};
 document.getElementById('buyAmt').oninput=est;
 document.querySelectorAll('.pct').forEach(function(b){b.onclick=function(){
  var usable=Math.max(0,bal-2); document.getElementById('buyAmt').value=(usable*parseInt(b.dataset.p)/100).toFixed(2); est();}});
-document.getElementById('buyBtn').onclick=function(){
+
+document.getElementById('buyBtn').onclick=async function(){
  var a=parseFloat(document.getElementById('buyAmt').value)||0;
- if(a<=0){document.getElementById('wStatus').textContent='Enter how much XRP first.';return;}
- document.getElementById('wStatus').textContent='Signing opens in your wallet app — connect wiring is next. Your amount: '+a+' XRP of XMEME.';};
+ var st=document.getElementById('wStatus');
+ if(a<=0){st.textContent='Enter how much XRP first.';return;}
+ if(!connectedAddr){st.textContent='Connect your wallet first.';return;}
+ if(!price){st.textContent='No live price right now — try again in a moment.';return;}
+ if(!xmemeLine){
+  st.textContent='First buy needs a trustline — approve it in Xaman, then tap Buy again.';
+  var tr=await xamanPayload({TransactionType:'TrustSet',Account:connectedAddr,LimitAmount:{currency:CUR,issuer:ISSUER,value:'100000000000'}},'Set XMEME trustline');
+  if(tr){xmemeLine=true;st.textContent='Trustline set. Tap Buy XMEME to finish.';}
+  return;
+ }
+ var minXmeme=(a/price*0.97).toFixed(6);
+ var tx={TransactionType:'OfferCreate',Account:connectedAddr,Flags:131072,
+   TakerGets:String(Math.round(a*1e6)),
+   TakerPays:{currency:CUR,issuer:ISSUER,value:minXmeme}};
+ var resp=await xamanPayload(tx,'Buy XMEME');
+ if(resp&&resp.txid){st.innerHTML='✅ Bought! Transaction: '+resp.txid.slice(0,12)+'... Refreshing your balance.';setTimeout(function(){load(connectedAddr)},4000);}
+ else st.textContent='Buy cancelled or timed out — nothing was spent.';
+};
 })();
 </script>
 
@@ -812,6 +861,15 @@ document.getElementById('buyBtn').onclick=function(){
     </div>
   </section>
 
+
+<div id="xamanModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.94);align-items:center;justify-content:center;padding:20px">
+<div style="background:#070b1a;border:2px solid rgba(0,255,0,.6);border-radius:24px;padding:28px;max-width:380px;width:100%;text-align:center">
+<h3 id="xmTitle" style="font-size:24px;margin-bottom:14px">Open Xaman</h3>
+<img id="xmQr" alt="Scan with Xaman" style="width:220px;height:220px;border-radius:16px;margin:0 auto 16px;display:none" />
+<a id="xmLink" href="#" target="_blank" rel="noopener" class="btn btn-green" style="display:block;min-height:58px;line-height:58px;font-size:19px">Open in Xaman</a>
+<p id="xmStatus" style="margin-top:14px;color:#b9c8e4;font-size:15px">Waiting for you to approve...</p>
+<button id="xmCancel" class="btn btn-outline" style="width:100%;margin-top:10px;min-height:50px">Cancel</button>
+</div></div>
 </main>
 
 <footer>
