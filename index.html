@@ -186,6 +186,8 @@
   .stat .cap{margin-top:8px;color:var(--muted);font-size:14.5px;font-weight:600}
 
   /* cards */
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:900px;margin:0 auto}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr}}
   .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   .card{
     border:1px solid var(--green-border);border-radius:var(--radius);overflow:hidden;
@@ -519,6 +521,33 @@
         </article>
       </div>
       <p class="quote-band">“XMEME isn’t just a token — <span class="accent">it’s a movement.</span>”</p>
+    </div>
+  </section>
+
+  <!-- THE PEOPLE -->
+  <section id="people" class="glow-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The People</div>
+        <h2>Behind the <span class="accent">cube</span></h2>
+        <p>XMEME didn't carry itself to the top of the ledger. These are the hands that brought it back — and keep building it.</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="body">
+            <div class="icon-chip" aria-hidden="true">Σ</div>
+            <h3>Stone</h3>
+            <p><strong>Resurrected XMEME.</strong> When the OG memecoin of the XRPL needed bringing back to life, Stone is the one who raised it — and built the community that carries it today.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="body">
+            <div class="icon-chip" aria-hidden="true">✕</div>
+            <h3>Michael Nappier</h3>
+            <p><strong>Developer.</strong> Brought on about a year ago, Michael builds for XMEME — including the anthem film on this page, made when Stone said the project needed a real video.</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
