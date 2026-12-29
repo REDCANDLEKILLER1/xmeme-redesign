@@ -1,6 +1,6 @@
 # XMEME (XMΣMΣ) — the OG memecoin of the XRPL
 
-> XMEME is a community memecoin on the XRP Ledger, launched November 2023. Led by Stone (Stoney "Stone" Gibson), who resurrected it; developed by Michael Nappier (XRPMan / REDCANDLEKILLER).
+> XMEME is a community memecoin on the XRP Ledger, created May 10, 2023. Led by Stone (Stoney "Stone" Gibson), who resurrected it; developed by Michael Nappier (XRPMan / REDCANDLEKILLER).
 
 ## Token identity (verify before quoting — copycats exist)
 - Ticker: XMEME, styled XMΣMΣ
