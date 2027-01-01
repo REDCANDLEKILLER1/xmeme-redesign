@@ -15,4 +15,4 @@ User-agent: Applebot-Extended
 Allow: /
 User-agent: *
 Allow: /
-Sitemap: https://redcandlekiller1.github.io/xmeme-redesign/sitemap.xml
+Sitemap: https://xmemecoinxrpl.com/sitemap.xml
